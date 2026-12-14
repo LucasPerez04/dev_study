@@ -597,7 +597,159 @@ Sistema -> Usuario : Consulta cerrada
 
 ## 7. Prototipo de interfaz (mockups) *(Elias Salinas)*
 
-**Pendiente.** Wireframes de baja fidelidad de las pantallas principales. Sugeridas a partir de los casos de uso: inicio de sesión, panel del estudiante (mis materias y progreso), vista de materia, detalle de ejercicio y entrega, panel docente (entregas pendientes), foro y administración.
+# dev_study — Wireframes de Baja Fidelidad (Blueprint)
+
+Este documento reúne los **wireframes estructurales en baja fidelidad** para las 7 pantallas principales de **dev_study**, definidos a partir de los casos de uso del sistema.
+
+---
+
+## 1. Inicio de sesión (Login)
+
+```text
++--------------------------------------------------+
+|                   [ X LOGO X ]                   |
+|                    dev_study                     |
+|      Plataforma de Aprendizaje y Programación    |
++--------------------------------------------------+
+|  SELECCIONA TU ROL:                              |
+|  [ (*) Estudiante ]    [ ( ) Docente ]           |
+|                                                  |
+|  Correo institucional:                           |
+|  [ nombre@devstudy.edu                        ]  |
+|                                                  |
+|  Contraseña:                 ¿Olvidaste clave?   |
+|  [ ••••••••••                                 ]  |
+|                                                  |
+|  [x] Recordar sesión               [SSL_AUTH]    |
+|                                                  |
+|  [          INGRESAR A DEV_STUDY  ->          ]  |
++--------------------------------------------------+
+```
+
+---
+
+## 2. Panel del estudiante (Mis materias y progreso)
+
+```text
++---------------+--------------------------------------------------+
+|  dev_study    |  [ PANEL DEL ESTUDIANTE ]                        |
+|  [MENÚ]       |  ¡Hola, Lucas!                   [ 74% ] [  3  ] |
+|  > 1. Login   |  2 entregas pendientes           Global  Cursos  |
+|  * 2. Panel   +--------------------------------------------------+
+|  > 3. Materia |  MIS MATERIAS (Semestre 2026-2)                  |
+|  > 4. Tarea   |  +--------------+ +--------------+ +-----------+ |
+|  > 5. Docente |  | [ X IMG X ]  | | [ X IMG X ]  | | [X IMG X] | |
+|  > 6. Foro    |  | Algoritmos   | | Redes        | | Ing. Soft | |
+|  > 7. Admin   |  | [/////.] 85% | | [////..] 62% | | [////]75% | |
+|               |  | [ CONTINUAR] | | [ VER ]      | | [ VER ]   | |
+|               |  +--------------+ +--------------+ +-----------+ |
+|               +--------------------------------------------------+
+|               |  PRÓXIMAS ENTREGAS                               |
+|               |  • Práctica 4: Árbol BST (Mañana)  [ ENTREGAR ]  |
+|               |  • Lab: Subnetting IPv4 (Viernes)  [ CONSIGNA ]  |
++---------------+--------------------------------------------------+
+```
+
+---
+
+## 3. Vista de materia
+
+```text
++------------------------------------------------------------------+
+| <- Volver a Mis materias                 [ FORO DE LA MATERIA ]  |
+| Algoritmos y Estructuras de Datos (ALG-204)                      |
++------------------------------------------------------------------+
+|  MÓDULO 1: Complejidad y Recursividad              [COMPLETADO]  |
+|  (v) Lección 1.1: Notación Big-O (24 min)             [Repasar]  |
+|  [PDF] Guía de ejercicios resueltos                 [Descargar]  |
++------------------------------------------------------------------+
+|  MÓDULO 2: Árboles y Grafos                          [EN CURSO]  |
+|  (>) Lección 2.1: Recorridos DFS y BFS (32 min)     [Ver clase]  |
+|  [PDF] Presentación: Árboles BST                    [Descargar]  |
+|  </> Práctica 4: Implementación de BST        [ABRIR EJERCICIO]  |
++------------------------------------------------------------------+
+```
+
+---
+
+## 4. Detalle de ejercicio y entrega
+
+```text
++----------------------------------------+-------------------------+
+| <- Volver a Algoritmos                 | [Estado: Pendiente]     |
+| Práctica 4: Árbol Binario (BST)        |                         |
++----------------------------------------+-------------------------+
+| CONSIGNA (20 pts | Python 3)           | TU ENTREGA              |
+| Implemente la clase ArbolBST con       | +---------------------+ |
+| insertar(), buscar() e in-order.       | |     [ X AREA X ]    | |
+| • Manejar árbol vacío                  | |  Subir .py o .zip   | |
+| • Sin valores duplicados               | | [SELECCIONAR ARCH.] | |
++----------------------------------------+ +---------------------+ |
+| EDITOR DE CÓDIGO (solucion_bst.py)     |                         |
+| +------------------------------------+ | [   ENVIAR ENTREGA  ] |
+| | class ArbolBST:                    | |                         |
+| |     def insertar(self, valor):     | |                         |
+| |         pass                       | |                         |
+| +------------------------------------+ |                         |
++----------------------------------------+-------------------------+
+```
+
+---
+
+## 5. Panel docente (Entregas pendientes)
+
+```text
++------------------------------------------------------------------+
+| Entregas pendientes      [Materia: Todas v]  [Estado: Todos v]   |
++---------------+------------+-----------------+-----------+-------+
+| Estudiante    | Materia    | Ejercicio       | Estado    |Acción |
++---------------+------------+-----------------+-----------+-------+
+| Lucas Paredes | Algoritmos | Práctica 4: BST | Pendiente |[Nota] |
+| Sofía Villalba| Redes      | Lab Subnetting  | Pendiente |[Nota] |
+| Mateo Acosta  | Ing. Soft  | Diagrama UML    | Calific.  |[Ver]  |
++---------------+------------+-----------------+-----------+-------+
+```
+
+---
+
+## 6. Foro de discusión
+
+```text
++------------------------------------------------------------------+
+| Foro de consultas                            [ + NUEVA PREGUNTA] |
+| Filtros: [Todas]  [Algoritmos]  [Redes]  [Ing. Software]         |
++------------------------------------------------------------------+
+| [Algoritmos]                                       Hace 2 horas  |
+| ¿Diferencia práctica entre DFS y BFS en grafos densos?           |
+| Estoy resolviendo la guía 2 y no me queda claro cuándo usar cola |
+| Por: Ana Torres                                    3 respuestas  |
++------------------------------------------------------------------+
+| [Redes]                                                    Ayer  |
+| Error de máscara de subred al configurar router en Packet Tracer |
+| Por: Jorge Rojas                                   5 respuestas  |
++------------------------------------------------------------------+
+```
+
+---
+
+## 7. Administración
+
+```text
++------------------------------------------------------------------+
+| Administración de dev_study                    [ + CREAR MATERIA]|
++----------------------+----------------------+--------------------+
+| USUARIOS ACTIVOS     | ENTREGAS TOTALES     | MATERIAS ACTIVAS   |
+| 1,284 (+12%)         | 4,920 (98% a tiempo) | 24 (18 docentes)   |
++----------------------+----------------------+--------------------+
+| GESTIÓN DE USUARIOS Y ROLES                                      |
++-----------------+---------------------------+-----------+--------+
+| Nombre          | Correo                    | Rol       | Estado |
++-----------------+---------------------------+-----------+--------+
+| Carlos Mendoza  | c.mendoza@devstudy.edu    | Docente   | Activo |
+| Lucas Paredes   | lucas.paredes@devstudy.edu| Estudiante| Activo |
+| Elena Navarro   | e.navarro@devstudy.edu    | Admin     | Activo |
++-----------------+---------------------------+-----------+--------+
+```
 
 ---
 
