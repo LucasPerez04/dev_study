@@ -597,10 +597,9 @@ Sistema -> Usuario : Consulta cerrada
 
 ## 7. Prototipo de interfaz (mockups) *(Elias Salinas)*
 
-# dev_study — Wireframes de Baja Fidelidad (Blueprint)
+# dev_study — Wireframes
 
-Este documento reúne los **wireframes estructurales en baja fidelidad** para las 7 pantallas principales de **dev_study**, definidos a partir de los casos de uso del sistema.
-
+Este documento reúne los **wireframes estructurales** para las 7 pantallas principales de **dev_study**, definidos a partir de los casos de uso del sistema
 ---
 
 ## 1. Inicio de sesión (Login)
