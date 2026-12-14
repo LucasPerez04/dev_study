@@ -609,4 +609,64 @@ Sistema -> Usuario : Consulta cerrada
 
 ## 9. Matriz de trazabilidad *(Elias Salinas)*
 
-**Pendiente.** Relación RF-01…RF-21 con CU-01…CU-18. La columna "RF cubiertos" de la tabla 4.2 sirve como punto de partida.
+# Matriz de Trazabilidad — dev_study
+
+Relación entre los Requerimientos Funcionales (**RF-01…RF-21**) y los Casos de Uso (**CU-01…CU-18**) definidos en la **Tabla 4.2**.
+
+## 1. Matriz de Trazabilidad Directa (RF → CU)
+
+| ID RF | Caso de uso asociado | Nombre del Caso de uso | Actor(es) | Pantalla / Módulo en dev_study | 
+| ----- | ----- | ----- | ----- | ----- | 
+| **RF-01** | **CU-01** | Registrarse | Estudiante | Inicio de sesión (Registro) | 
+| **RF-02** | **CU-02** | Iniciar sesión | Todos | Inicio de sesión | 
+| **RF-03** | **CU-03** | Gestionar usuarios y roles | Administrador | Administración | 
+| **RF-04** | **CU-04** | Gestionar materias y docentes | Administrador | Administración | 
+| **RF-05** | **CU-04** | Gestionar materias y docentes | Administrador | Administración | 
+| **RF-06** | **CU-05** | Inscribirse en una materia | Estudiante | Panel del estudiante | 
+| **RF-07** | **CU-06** | Publicar material | Docente | Vista de materia | 
+| **RF-08** | **CU-06** | Publicar material | Docente | Vista de materia | 
+| **RF-09** | **CU-07** | Consultar y descargar material | Estudiante, Docente | Vista de  | materia | 
+| **RF-10** | **CU-08** | Buscar y filtrar material | Estudiante, Docente | Vista de materia | 
+| **RF-11** | **CU-10** | Publicar ejercicio | Docente | Vista de materia / Panel docente | 
+| **RF-12** | **CU-11** | Entregar ejercicio | Estudiante | Detalle de ejercicio y entrega | 
+| **RF-13** | **CU-12** | Evaluar entrega | Docente | Panel docente (Entregas pendientes) | 
+| **RF-14** | **CU-09** | Marcar material como completado | Estudiante | Vista de materia | 
+| **RF-15** | **CU-13** | Consultar progreso | Estudiante | Panel del estudiante | 
+| **RF-16** | **CU-14** | Seguimiento del curso | Docente | Panel docente | 
+| **RF-17** | **CU-15** | Publicar consulta en el foro | Estudiante | Foro | 
+| **RF-18** | **CU-16** | Responder consulta | Estudiante, Docente | Foro | 
+| **RF-19** | **CU-16** | Responder consulta | Estudiante, Docente | Foro | 
+| **RF-20** | **CU-17** | Moderar foro | Docente, Administrador | Foro / Administración | 
+| **RF-21** | **CU-18** | Ver notificaciones | Estudiante, Docente | Barra superior / Notificaciones | 
+
+## 2. Matriz de Trazabilidad Cruzada (RF × CU)
+
+| RF \\ CU | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
+| **RF-01** | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-02** |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-03** |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-04** |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-05** |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-06** |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-07** |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-08** |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-09** |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  | 
+| **RF-10** |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  | 
+| **RF-11** |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  | 
+| **RF-12** |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  | 
+| **RF-13** |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  | 
+| **RF-14** |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  | 
+| **RF-15** |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  | 
+| **RF-16** |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  | 
+| **RF-17** |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  | 
+| **RF-18** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  | 
+| **RF-19** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  | 
+| **RF-20** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  | 
+| **RF-21** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X | 
+
+## 3. Verificación de Cobertura
+
+* **Cobertura de RF:** 21 de 21 requerimientos funcionales (**100%**) trazados a al menos un caso de uso.
+
+* **Cobertura de CU:** 18 de 18 casos de uso (**100%**) respaldan al menos un requerimiento funcional.
