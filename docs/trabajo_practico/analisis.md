@@ -59,7 +59,44 @@
 
 ## 3. Requisitos no funcionales *(Luis Saucedo)*
 
-**Pendiente.** Cubrir: rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad y portabilidad, con valores medibles. Referencias de la Entrega 1: interfaz responsiva y de carga rápida, stack React + Node.js/Express + PostgreSQL.
+3. Requisitos no funcionales
+
+Rendimiento
+
+- RNF-01: El 95 % de las páginas carga en ≤ 3 s con conexión 4G.
+- RNF-02: El 95 % de las peticiones a la API responde en ≤ 500 ms con 100 usuarios concurrentes.
+- RNF-03: Un archivo de 10 MB se sube en ≤ 30 s con 10 Mbps.
+
+Seguridad
+
+- RNF-04: Las contraseñas se guardan con hash bcrypt (costo ≥ 10), nunca en texto plano.
+- RNF-05: Toda comunicación usa HTTPS (TLS 1.2 o superior).
+- RNF-06: Sesión con JWT que expira a las 2 h. Cada endpoint valida el rol (estudiante, docente, administrador).
+- RNF-07: Consultas parametrizadas y validación de entradas contra inyección SQL y XSS. Los archivos se validan por tipo y tamaño.
+- RNF-08: Bloqueo de 15 min tras 5 intentos fallidos de inicio de sesión.
+
+Usabilidad
+
+- RNF-09: Interfaz responsiva desde 360 px de ancho, en español.
+- RNF-10: Un usuario nuevo completa el registro y accede a una materia en ≤ 5 min sin capacitación.
+- RNF-11: Las funciones principales están a ≤ 3 clics desde el panel de inicio.
+- RNF-12: Contraste de colores conforme a WCAG 2.1 nivel AA.
+
+Disponibilidad
+
+- RNF-13: Disponibilidad mensual ≥ 99 % (unas 7 h de caída tolerada).
+- RNF-14: Respaldo diario de la base de datos con retención de 7 días (RPO 24 h, RTO 4 h).
+
+Escalabilidad
+
+- RNF-15: Soporta 500 usuarios registrados y 100 concurrentes sin degradar los tiempos de RNF-01 y RNF-02.
+- RNF-16: Backend sin estado (stateless) para poder escalar horizontalmente. Listados paginados de 20 elementos.
+
+Portabilidad
+
+- RNF-17: Compatible con las 2 últimas versiones de Chrome, Firefox, Edge y Safari, en escritorio y móvil.
+- RNF-18: Despliegue con Docker y configuración por variables de entorno, sin depender del sistema operativo
+
 
 ---
 
@@ -754,7 +791,20 @@ Este documento reúne los **wireframes estructurales** para las 7 pantallas prin
 
 ## 8. Reglas del negocio *(Luis Saucedo)*
 
-**Pendiente.** Varios puntos de la sección 4.3 quedaron marcados "a definir en las reglas del negocio": política de entregas tardías y de reenvío, rango de calificación, formatos y tamaño máximo de archivos, y forma de calcular el porcentaje de avance.
+- RN-01 Entregas tardías: Se aceptan hasta 48 h después del vencimiento y quedan marcadas como "Tardía". El docente aplica una penalización de 10 % por día de atraso (configurable por ejercicio) o puede desactivar las entregas tardías. Pasado el plazo extra, la entrega se bloquea.
+- RN-02 Reenvío: El estudiante puede reenviar hasta 3 veces mientras la entrega no esté calificada y esté dentro del plazo. Se guarda el historial y se evalúa solo la última versión. Una vez calificada, solo el docente puede habilitar un nuevo reenvío.
+- *RN-03 Calificación:* Escala de 0 a 100 con valores enteros, y aprobación con 60 o más. La nota puede ir acompañada de un comentario. Si tu universidad usa otra escala (por ejemplo 1 a 5), solo hay que cambiar este rango.
+- *RN-04 Archivos:*
+  - Formatos permitidos: PDF, DOCX, TXT, ZIP, PNG, JPG y archivos de código (.py, .js, .java, .c, .cpp, .html, .css, .sql).
+  - Máximo de 10 MB por archivo y 5 archivos por entrega.
+  - Se bloquean ejecutables (.exe, .bat, .sh, .msi).
+  - El material de estudio del docente admite hasta 50 MB, y los videos se comparten por enlace externo.
+- *RN-05 Porcentaje de avance:* avance = (elementos completados ÷ elementos obligatorios publicados) × 100, redondeado al entero.
+  - Un material cuenta como completado cuando el estudiante lo marca (CU-09).
+  - Un ejercicio cuenta como completado cuando tiene una entrega enviada.
+  - Los elementos opcionales no cuentan.
+  - El porcentaje se recalcula al publicarse un elemento nuevo.
+  - Ejemplo: 6 de 8 elementos completados es 75 %.
 
 ---
 
