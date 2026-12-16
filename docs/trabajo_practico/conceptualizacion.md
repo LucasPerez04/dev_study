@@ -7,7 +7,7 @@
   * **Elias Salinas**
   * **Federico Arrua** 
   * **Luis Saucedo** 
-* **Profesor de la Cátedra:** Ing. Fernando Jose Lesme
+* **Profesor de la Cátedra:** Ing. Fernando Lesme
 * **Cliente / Usuario Real:** Estudiantes y docentes de la carrera de Ingeniería de Software.
 
 ---

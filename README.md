@@ -17,12 +17,15 @@ Bienvenido al portal de documentación del proyecto **DevStudy** para la asignat
 ## 📚 Entregas y Trabajos Prácticos
 
 ### Proyecto de Cátedra
-* 📑 **[Entrega 1: Conceptualización del Proyecto](docs/trabajo_practico/conceptualizacion.html)** 
+* 📑 **[Entrega 1: Conceptualización del Proyecto](docs/trabajo_practico/conceptualizacion.html)**
   *Definición del problema, alcance, justificación y selección tecnológica.*
 
+* 🔍 **[Entrega 2: Análisis](docs/trabajo_practico/analisis.html)**
+  *Requisitos funcionales y no funcionales, casos de uso, modelo de dominio, diagramas de comportamiento, prototipo de interfaz, reglas del negocio y matriz de trazabilidad.*
+
 ### Ejercitarios y Guías
-* 📝 **[Ejercitarios de los Integrantes](docs/ejercitarios/ejercitarios.html)**  
-  *Resolución de la Guía N.º 2 sobre naturaleza, requisitos no funcionales y cualidades del software.*
+* 📝 **[Ejercitarios de los Integrantes](docs/ejercitarios/ejercitarios.html)**
+  *Resolución de los ejercitarios de las unidades de la materia, realizada por cada integrante.*
 
 ---
 

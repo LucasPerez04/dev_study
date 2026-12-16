@@ -21,7 +21,7 @@
 
 ### Convenciones comunes (para que todos usemos los mismos códigos)
 
-- **Actores:** Estudiante, Docente, Administrador (según el glosario de la Entrega 1).
+- **Actores:** Estudiante y Administrador.
 - **Identificadores:** `RF-xx` requisitos funcionales · `RNF-xx` no funcionales · `CU-xx` casos de uso · `RN-xx` reglas del negocio.
 - **Prioridad:** **Alta** = imprescindible para la V1.0 · **Media** = importante · **Baja** = deseable.
 
@@ -29,31 +29,45 @@
 
 ## 2. Requisitos funcionales *(Lucas Perez)*
 
+DevStudy es una plataforma donde los estudiantes **practican programación por su cuenta**. Cada ejercicio se corrige automáticamente con casos de prueba y el estudiante gana o pierde puntos según lo que logra. No gestiona notas oficiales, asistencia ni inscripciones, que corresponden al portal institucional.
+
 | ID | Requisito: el sistema deberá... | Prioridad | Criterio de verificación |
 | --- | --- | --- | --- |
 | RF-01 | Permitir el registro de usuarios con nombre, correo y contraseña. | Alta | Con datos válidos y correo no usado se crea una cuenta con rol Estudiante; un correo repetido es rechazado. |
-| RF-02 | Permitir iniciar y cerrar sesión, y restablecer la contraseña por correo. | Alta | Credenciales correctas dan acceso al panel del rol; incorrectas, no; tras cerrar sesión no se accede a páginas protegidas. |
-| RF-03 | Permitir al Administrador crear, editar y desactivar usuarios y asignarles rol. | Alta | Un usuario desactivado no puede iniciar sesión; el rol asignado determina las opciones visibles. |
-| RF-04 | Permitir al Administrador crear, editar y archivar materias. | Alta | La materia creada aparece en el catálogo; una archivada deja de ofrecerse para inscripción. |
-| RF-05 | Permitir al Administrador asignar docentes a una materia. | Alta | Solo los docentes asignados ven las opciones de publicación de esa materia. |
-| RF-06 | Permitir al Estudiante inscribirse en materias activas. | Alta | Tras inscribirse accede al contenido de la materia; no puede inscribirse dos veces en la misma. |
-| RF-07 | Permitir al Docente publicar material (título, descripción, tema, archivo o enlace). | Alta | El material publicado es visible para los inscriptos de esa materia. |
-| RF-08 | Permitir al Docente editar o eliminar el material que publicó. | Media | Los cambios se reflejan de inmediato; la eliminación pide confirmación. |
-| RF-09 | Permitir consultar y descargar el material organizado por materia y tema. | Alta | Solo usuarios inscriptos (o docentes de la materia) acceden al material. |
-| RF-10 | Permitir buscar y filtrar material por materia, tema, tipo y palabra clave. | Media | Los resultados contienen solo material que cumple todos los filtros aplicados. |
-| RF-11 | Permitir al Docente publicar ejercicios de programación (título, enunciado, tema, dificultad, fecha límite). | Alta | El ejercicio aparece a los inscriptos con su fecha límite. |
-| RF-12 | Permitir al Estudiante entregar su resolución de un ejercicio (archivo o código). | Alta | La entrega queda registrada con fecha y hora y visible para el docente. |
-| RF-13 | Permitir al Docente calificar una entrega y dejar retroalimentación. | Alta | El estudiante ve la calificación y los comentarios de su entrega. |
-| RF-14 | Permitir al Estudiante marcar un material como completado. | Media | El material queda marcado y se refleja en el progreso de la materia. |
-| RF-15 | Mostrar al Estudiante un panel de progreso por materia (avance, pendientes, calificaciones). | Alta | El panel coincide con los materiales completados y las entregas realizadas. |
-| RF-16 | Mostrar al Docente el avance de sus estudiantes y las entregas pendientes de revisión. | Media | La lista de pendientes incluye todas las entregas sin evaluar de sus materias. |
-| RF-17 | Permitir crear consultas en el foro de una materia (con tema asociado y fragmento de código). | Alta | La consulta aparece en el foro de esa materia. |
-| RF-18 | Permitir a Estudiantes y Docentes responder consultas. | Alta | La respuesta se muestra bajo la consulta con autor y fecha. |
-| RF-19 | Permitir marcar una respuesta como solución y cerrar la consulta (autor o Docente). | Baja | La consulta cerrada muestra la solución destacada y no admite nuevas respuestas. |
-| RF-20 | Permitir al Docente y al Administrador ocultar o eliminar contenido inapropiado del foro. | Media | El contenido ocultado deja de mostrarse a los demás usuarios. |
-| RF-21 | Enviar notificaciones internas (material nuevo, ejercicio nuevo, respuesta, evaluación). | Baja | El usuario ve la notificación al ingresar y puede marcarla como leída. |
+| RF-02 | Permitir iniciar y cerrar sesión, y restablecer la contraseña por correo. | Alta | Credenciales correctas dan acceso; incorrectas, no; tras cerrar sesión no se accede a páginas protegidas. |
+| RF-03 | Permitir al Administrador consultar, desactivar y reactivar usuarios. | Media | Un usuario desactivado no puede iniciar sesión. |
+| RF-04 | Permitir al Administrador gestionar temas y su material de estudio. | Alta | El tema y el material creados aparecen en el catálogo; un tema archivado deja de mostrarse. |
+| RF-05 | Permitir al Administrador publicar ejercicios con enunciado, dificultad, lenguaje, código inicial, casos de prueba, pistas y solución modelo. | Alta | Un ejercicio solo se publica si su solución modelo pasa todos sus casos de prueba. |
+| RF-06 | Permitir al Estudiante explorar y filtrar los ejercicios por tema, dificultad y estado (sin empezar, en curso, resuelto). | Alta | Los resultados cumplen todos los filtros y cada ejercicio muestra su estado actual para ese estudiante. |
+| RF-07 | Permitir al Estudiante escribir su solución en un editor de código dentro del navegador. | Alta | El editor carga el código inicial o el último intento del estudiante. |
+| RF-08 | Ejecutar la solución contra los casos de prueba en un entorno aislado y mostrar el resultado de cada caso. | Alta | Con una solución correcta todos los casos figuran como aprobados; con una incorrecta, los fallidos se indican. |
+| RF-09 | Registrar cada intento (código, fecha y resultado). | Alta | Todo intento evaluado aparece en el historial del estudiante. |
+| RF-10 | Otorgar o descontar puntos según el resultado, según el sistema de puntos definido. | Alta | Los puntos acreditados coinciden con la tabla de puntaje; un ejercicio solo otorga puntos la primera vez que se resuelve. |
+| RF-11 | Permitir pedir pistas, con un costo en puntos. | Media | Antes de mostrar la pista el sistema informa el costo; tras confirmarla, el costo se aplica al ejercicio. |
+| RF-12 | Permitir ver la solución modelo de un ejercicio. | Media | Si el ejercicio aún no fue resuelto, el sistema avisa que no otorgará puntos y exige confirmación. |
+| RF-13 | Mostrar al Estudiante un panel de progreso con puntos totales, nivel, avance por tema e historial de intentos. | Alta | Los datos del panel coinciden con los intentos y puntos registrados. |
+| RF-14 | Mostrar un ranking de estudiantes por puntos. | Baja | El ranking ordena de mayor a menor puntaje y solo incluye a quienes aceptaron participar. |
+| RF-15 | Permitir consultar el material de estudio de cada tema y marcarlo como visto. | Media | El material marcado se refleja en el progreso y suma puntos una sola vez. |
+| RF-16 | Permitir crear consultas en el foro, asociadas a un ejercicio o tema, con fragmento de código. | Media | La consulta aparece en el foro de ese ejercicio o tema. |
+| RF-17 | Permitir responder consultas y marcar una respuesta como solución. | Media | La respuesta marcada se destaca y su autor recibe los puntos correspondientes. |
+| RF-18 | Permitir al Administrador ocultar o eliminar contenido inapropiado del foro. | Media | El contenido ocultado deja de mostrarse a los demás usuarios. |
+| RF-19 | Enviar notificaciones internas (respuesta a una consulta, cambio de nivel). | Baja | El usuario ve la notificación al ingresar y puede marcarla como leída. |
 
-**Fuera del alcance de la V1.0** *(propuesta, a validar con el grupo)*: chat en tiempo real, ejecución y corrección automática de código, autoevaluaciones con corrección automática, aplicación móvil nativa e integración con el sistema académico de la universidad.
+### 2.1 Sistema de puntos *(propuesta base; los valores los formaliza el apartado de reglas del negocio)*
+
+| Evento | Puntos |
+| --- | --- |
+| Ejercicio resuelto (pasa todos los casos de prueba) | Fácil +10 · Media +20 · Difícil +30 |
+| Resuelto al primer intento | +5 de bonus |
+| Cada intento fallido antes de resolverlo | −1 sobre el puntaje de ese ejercicio |
+| Cada pista usada | −3 sobre el puntaje de ese ejercicio |
+| Ver la solución modelo antes de resolverlo | El ejercicio no otorga puntos |
+| Marcar un material como visto (una vez) | +2 |
+| Respuesta propia marcada como solución en el foro | +10 |
+
+El puntaje de un ejercicio nunca baja del 50 % de su valor base, y los puntos totales del estudiante nunca son negativos.
+
+**Fuera del alcance de la V1.0** *(propuesta, a validar con el grupo)*: notas oficiales, asistencia, inscripción formal y pagos (los cubre el portal institucional); revisión de entregas por docentes; chat en tiempo real; aplicación móvil nativa.
 
 ---
 
@@ -104,44 +118,43 @@ Portabilidad
 
 ### 4.1 Diagrama de casos de uso
 
-![Diagrama de casos de uso](../imagenes/casos_de_uso.svg)
+![Diagrama de casos de uso](../imagenes/casos_de_usoo.svg)
 
-**Nota:** todos los casos de uso, excepto CU-01 y CU-02, tienen como precondición una sesión iniciada con el rol indicado.
+**Nota:** todos los casos de uso, excepto CU-01 y CU-02, tienen como precondición una sesión iniciada con el rol indicado. CU-08 lo ejecuta el sistema (include de CU-07) y no tiene actor directo.
 
 ### 4.2 Resumen de casos de uso
 
 | ID | Caso de uso | Actor(es) | RF cubiertos |
 | --- | --- | --- | --- |
 | CU-01 | Registrarse | Estudiante | RF-01 |
-| CU-02 | Iniciar sesión | Todos | RF-02 |
-| CU-03 | Gestionar usuarios y roles | Administrador | RF-03 |
-| CU-04 | Gestionar materias y docentes | Administrador | RF-04, RF-05 |
-| CU-05 | Inscribirse en una materia | Estudiante | RF-06 |
-| CU-06 | Publicar material | Docente | RF-07, RF-08 |
-| CU-07 | Consultar y descargar material | Estudiante, Docente | RF-09 |
-| CU-08 | Buscar y filtrar material | Estudiante, Docente | RF-10 |
-| CU-09 | Marcar material como completado | Estudiante | RF-14 |
-| CU-10 | Publicar ejercicio | Docente | RF-11 |
-| CU-11 | Entregar ejercicio | Estudiante | RF-12 |
-| CU-12 | Evaluar entrega | Docente | RF-13 |
-| CU-13 | Consultar progreso | Estudiante | RF-15 |
-| CU-14 | Seguimiento del curso | Docente | RF-16 |
-| CU-15 | Publicar consulta en el foro | Estudiante | RF-17 |
-| CU-16 | Responder consulta | Estudiante, Docente | RF-18, RF-19 |
-| CU-17 | Moderar foro | Docente, Administrador | RF-20 |
-| CU-18 | Ver notificaciones | Estudiante, Docente | RF-21 |
+| CU-02 | Iniciar sesión | Estudiante, Administrador | RF-02 |
+| CU-03 | Gestionar usuarios | Administrador | RF-03 |
+| CU-04 | Gestionar temas y material | Administrador | RF-04 |
+| CU-05 | Gestionar ejercicios y casos de prueba | Administrador | RF-05 |
+| CU-06 | Explorar ejercicios | Estudiante | RF-06 |
+| CU-07 | Resolver ejercicio | Estudiante | RF-07 |
+| CU-08 | Evaluar solución automáticamente | Sistema (include de CU-07) | RF-08, RF-09, RF-10 |
+| CU-09 | Pedir pista | Estudiante (extend de CU-07) | RF-11 |
+| CU-10 | Ver solución modelo | Estudiante (extend de CU-07) | RF-12 |
+| CU-11 | Consultar progreso y puntos | Estudiante | RF-13 |
+| CU-12 | Ver ranking | Estudiante | RF-14 |
+| CU-13 | Estudiar material | Estudiante | RF-15 |
+| CU-14 | Publicar consulta en el foro | Estudiante | RF-16 |
+| CU-15 | Responder consulta | Estudiante | RF-17 |
+| CU-16 | Moderar foro | Administrador | RF-18 |
+| CU-17 | Ver notificaciones | Estudiante | RF-19 |
 
 ### 4.3 Especificación detallada de los casos de uso principales
 
 #### CU-02 — Iniciar sesión
 
-- **Actores:** Estudiante, Docente, Administrador · **RF:** RF-02
+- **Actores:** Estudiante, Administrador · **RF:** RF-02
 - **Precondiciones:** el usuario tiene una cuenta activa.
 - **Flujo principal:**
   1. El usuario abre la pantalla de inicio de sesión.
   2. Ingresa su correo y contraseña.
   3. El sistema valida las credenciales.
-  4. El sistema inicia la sesión y muestra el panel correspondiente a su rol.
+  4. El sistema inicia la sesión y muestra la pantalla de inicio según su rol.
 - **Flujos alternativos:**
   - *3a. Credenciales incorrectas:* el sistema muestra un mensaje genérico y vuelve al paso 2.
   - *3b. Cuenta desactivada:* el sistema informa que debe contactar al administrador.
@@ -149,129 +162,127 @@ Portabilidad
   - *4a. Cerrar sesión:* el usuario elige "Cerrar sesión" y el sistema invalida la sesión.
 - **Postcondiciones:** hay una sesión activa asociada al rol del usuario (o la sesión fue cerrada).
 
-#### CU-05 — Inscribirse en una materia
+#### CU-05 — Gestionar ejercicios y casos de prueba
+
+- **Actor:** Administrador · **RF:** RF-05
+- **Precondiciones:** sesión iniciada como Administrador; existe al menos un tema.
+- **Flujo principal:**
+  1. El administrador elige "Nuevo ejercicio".
+  2. El sistema muestra el formulario (título, enunciado, tema, dificultad, lenguaje, código inicial, solución modelo y pistas opcionales).
+  3. El administrador completa los datos y agrega los casos de prueba (entrada, salida esperada y si el caso es visible u oculto).
+  4. El sistema ejecuta la solución modelo contra los casos de prueba.
+  5. El sistema publica el ejercicio en el catálogo.
+- **Flujos alternativos:**
+  - *4a. La solución modelo falla algún caso:* el sistema no permite publicar e indica qué caso falló.
+  - *4b. Datos obligatorios faltantes o sin casos de prueba:* el sistema indica el error y vuelve al paso 3.
+  - *1a. Editar o archivar un ejercicio:* el ejercicio archivado deja de mostrarse, pero se conservan los intentos y puntos ya registrados.
+- **Postcondiciones:** el ejercicio queda disponible para los estudiantes.
+
+#### CU-06 — Explorar ejercicios
 
 - **Actor:** Estudiante · **RF:** RF-06
-- **Precondiciones:** sesión iniciada como Estudiante; existen materias activas.
+- **Precondiciones:** sesión iniciada como Estudiante.
 - **Flujo principal:**
-  1. El estudiante abre el catálogo de materias.
-  2. El sistema lista las materias activas en las que aún no está inscripto.
-  3. El estudiante elige una materia y selecciona "Inscribirme".
-  4. El sistema registra la inscripción.
-  5. El sistema confirma y la materia aparece en "Mis materias".
+  1. El estudiante abre el catálogo de ejercicios.
+  2. El sistema muestra los temas y sus ejercicios con dificultad, puntos posibles y el estado de cada uno para ese estudiante.
+  3. El estudiante filtra por tema, dificultad o estado.
+  4. El estudiante selecciona un ejercicio y se continúa con CU-07.
 - **Flujos alternativos:**
-  - *4a. La materia fue archivada mientras tanto:* el sistema informa el error y actualiza el catálogo.
-  - *2a. No hay materias disponibles:* el sistema muestra un mensaje informativo.
-- **Postcondiciones:** inscripción activa; el estudiante accede al material, ejercicios y foro de la materia, con progreso inicial en 0 %.
-
-#### CU-06 — Publicar material
-
-- **Actor:** Docente · **RF:** RF-07, RF-08
-- **Precondiciones:** sesión iniciada como Docente asignado a la materia.
-- **Flujo principal:**
-  1. El docente entra a su materia y elige "Nuevo material".
-  2. El sistema muestra el formulario (título, descripción, tema, archivo o enlace).
-  3. El docente completa los datos y adjunta el archivo o enlace.
-  4. El sistema valida los datos.
-  5. El sistema publica el material, visible para los inscriptos.
-  6. El sistema genera notificaciones (CU-18).
-- **Flujos alternativos:**
-  - *4a. Datos obligatorios faltantes o archivo con formato o tamaño no permitido:* el sistema indica el error y vuelve al paso 3.
-  - *4b. Enlace con formato inválido:* el sistema lo rechaza y vuelve al paso 3.
-  - *1a. Editar o eliminar material propio:* el docente selecciona un material suyo y lo modifica o lo elimina (con confirmación); el cambio se refleja de inmediato.
-- **Postcondiciones:** el material queda disponible en la materia y tema; los inscriptos fueron notificados.
-
-#### CU-07 — Consultar y descargar material
-
-- **Actores:** Estudiante, Docente · **RF:** RF-09
-- **Precondiciones:** sesión iniciada; el estudiante está inscripto en la materia (o el docente está asignado a ella).
-- **Flujo principal:**
-  1. El usuario abre "Mis materias" y elige una.
-  2. El sistema muestra el material organizado por tema.
-  3. El usuario selecciona un material.
-  4. El sistema muestra su detalle y ofrece verlo o descargarlo.
-  5. El usuario lo visualiza o lo descarga.
-- **Flujos alternativos:**
-  - *2a. La materia no tiene material:* el sistema informa que aún no hay contenido.
-  - *3a. Buscar y filtrar:* se ejecuta CU-08 (extend).
-  - *4a. Marcar como completado:* se ejecuta CU-09 (extend).
-  - *5a. Archivo no disponible:* el sistema muestra un mensaje de error.
-- **Postcondiciones:** el usuario accedió al material; no se modifican los datos del material.
-
-#### CU-10 — Publicar ejercicio de programación
-
-- **Actor:** Docente · **RF:** RF-11
-- **Precondiciones:** sesión iniciada como Docente asignado a la materia.
-- **Flujo principal:**
-  1. El docente elige "Nuevo ejercicio" dentro de su materia.
-  2. El sistema muestra el formulario (título, enunciado, tema, dificultad, fecha límite, archivos de apoyo opcionales).
-  3. El docente completa y confirma.
-  4. El sistema valida los datos.
-  5. El sistema publica el ejercicio y notifica a los inscriptos.
-- **Flujos alternativos:**
-  - *4a. Datos faltantes o fecha límite anterior a la fecha actual:* el sistema indica el error y vuelve al paso 3.
-- **Postcondiciones:** el ejercicio es visible y habilitado para recibir entregas hasta su fecha límite.
-
-#### CU-11 — Entregar ejercicio
-
-- **Actor:** Estudiante · **RF:** RF-12
-- **Precondiciones:** sesión iniciada; inscripto en la materia; ejercicio publicado y dentro del plazo.
-- **Flujo principal:**
-  1. El estudiante abre el ejercicio desde su materia.
-  2. El sistema muestra el enunciado, el estado de la entrega y la fecha límite.
-  3. El estudiante elige "Entregar solución".
-  4. Adjunta un archivo o pega su código y, opcionalmente, un comentario.
-  5. El sistema valida y registra la entrega con fecha y hora.
-  6. El sistema confirma y marca el estado como "Entregado".
-- **Flujos alternativos:**
-  - *5a. Fuera de plazo:* el sistema aplica la política de entregas tardías de la materia (a definir en las reglas del negocio).
-  - *5b. Archivo con formato o tamaño no permitido:* el sistema indica el error y vuelve al paso 4.
-  - *3a. Ya existe una entrega:* el sistema permite reemplazarla solo si aún no fue evaluada (a confirmar en las reglas del negocio).
-- **Postcondiciones:** la entrega queda registrada y aparece en las pendientes de revisión del docente; el progreso del estudiante se actualiza.
-
-#### CU-12 — Evaluar entrega y dar retroalimentación
-
-- **Actor:** Docente · **RF:** RF-13
-- **Precondiciones:** sesión iniciada como Docente de la materia; existe al menos una entrega sin evaluar.
-- **Flujo principal:**
-  1. El docente abre "Entregas pendientes".
-  2. El sistema lista las entregas sin evaluar de sus materias.
-  3. El docente selecciona una entrega y revisa la solución.
-  4. Ingresa la calificación y sus comentarios.
-  5. Confirma la evaluación.
-  6. El sistema guarda el resultado, cambia el estado a "Evaluado" y notifica al estudiante.
-- **Flujos alternativos:**
-  - *4a. Calificación fuera del rango permitido:* el sistema la rechaza y vuelve al paso 4.
-  - *4b. Solicitar corrección:* el docente devuelve la entrega con observaciones, sin calificar; queda como "Con observaciones" y el estudiante puede reenviarla.
-- **Postcondiciones:** la evaluación es visible para el estudiante y se refleja en su progreso.
-
-#### CU-13 — Consultar progreso académico
-
-- **Actor:** Estudiante · **RF:** RF-15
-- **Precondiciones:** sesión iniciada; inscripto en al menos una materia.
-- **Flujo principal:**
-  1. El estudiante abre "Mi progreso".
-  2. El sistema muestra, por materia, el porcentaje de avance, los materiales completados, los ejercicios entregados y evaluados, y las calificaciones.
-  3. El estudiante selecciona una materia.
-  4. El sistema muestra los temas pendientes y las entregas próximas a vencer.
-- **Flujos alternativos:**
-  - *2a. Sin inscripciones:* el sistema invita a inscribirse en una materia (CU-05).
-  - *4a. Materia sin contenido publicado:* el sistema muestra "Sin contenido" en lugar de un porcentaje.
+  - *2a. No hay ejercicios publicados:* el sistema muestra un mensaje informativo.
+  - *3a. Los filtros no devuelven resultados:* el sistema lo informa y ofrece limpiar los filtros.
 - **Postcondiciones:** no se modifican datos.
 
-#### CU-15 — Publicar consulta en el foro
+#### CU-07 — Resolver ejercicio
 
-- **Actor:** Estudiante · **RF:** RF-17
-- **Precondiciones:** sesión iniciada; inscripto en la materia.
+- **Actor:** Estudiante · **RF:** RF-07
+- **Precondiciones:** sesión iniciada; el ejercicio está publicado.
 - **Flujo principal:**
-  1. El estudiante abre el foro de la materia y elige "Nueva consulta".
-  2. Completa título, descripción, tema asociado y, opcionalmente, un fragmento de código.
+  1. El estudiante abre un ejercicio.
+  2. El sistema muestra el enunciado, la dificultad, los puntos posibles, los casos de ejemplo y el editor con el código inicial (o su último intento).
+  3. El estudiante escribe su solución.
+  4. El estudiante elige "Ejecutar y evaluar".
+  5. El sistema evalúa la solución (CU-08, include).
+  6. El sistema muestra el resultado de cada caso y los puntos obtenidos.
+  7. Si aprobó todos los casos, el ejercicio pasa a estado "Resuelto".
+- **Flujos alternativos:**
+  - *6a. No aprobó todos los casos:* el sistema muestra los casos fallidos visibles y el estudiante puede volver al paso 3. No se acreditan puntos.
+  - *3a. Pedir una pista:* se ejecuta CU-09 (extend).
+  - *3b. Ver la solución modelo:* se ejecuta CU-10 (extend).
+  - *2a. El ejercicio ya estaba resuelto:* el estudiante puede practicar de nuevo, pero no suma puntos.
+- **Postcondiciones:** el intento queda registrado; si resolvió por primera vez, se acreditan los puntos y se actualiza su progreso.
+
+#### CU-08 — Evaluar solución automáticamente
+
+- **Actor:** Sistema (invocado por CU-07) · **RF:** RF-08, RF-09, RF-10
+- **Precondiciones:** el estudiante envió código para un ejercicio con casos de prueba.
+- **Flujo principal:**
+  1. El sistema recibe el código del estudiante.
+  2. Ejecuta cada caso de prueba en un entorno aislado, con límite de tiempo y de memoria.
+  3. Compara la salida obtenida con la esperada.
+  4. Registra el intento (código, fecha y resultado de cada caso).
+  5. Calcula los puntos según el sistema de puntos.
+  6. Acredita los puntos si corresponde.
+  7. Devuelve el resultado a CU-07.
+- **Flujos alternativos:**
+  - *2a. Error de ejecución o tiempo o memoria excedidos:* el caso se marca como fallido con un mensaje explicativo.
+  - *2b. El entorno de ejecución no está disponible:* el sistema informa el problema y el intento no se cuenta.
+  - *6a. El ejercicio ya había sido resuelto:* no se acreditan puntos.
+- **Postcondiciones:** el intento queda en el historial y los puntos del estudiante están actualizados.
+
+#### CU-09 — Pedir pista
+
+- **Actor:** Estudiante · **RF:** RF-11
+- **Precondiciones:** el estudiante está resolviendo un ejercicio (CU-07) que tiene pistas sin usar.
+- **Flujo principal:**
+  1. El estudiante elige "Pedir pista".
+  2. El sistema informa el costo en puntos y pide confirmación.
+  3. El estudiante confirma.
+  4. El sistema muestra la siguiente pista y registra su uso.
+- **Flujos alternativos:**
+  - *3a. El estudiante cancela:* no se muestra la pista ni se descuentan puntos.
+  - *1a. El ejercicio no tiene más pistas:* la opción aparece deshabilitada.
+- **Postcondiciones:** la pista queda registrada y su costo se aplica al puntaje del ejercicio.
+
+#### CU-10 — Ver solución modelo
+
+- **Actor:** Estudiante · **RF:** RF-12
+- **Precondiciones:** el estudiante está en un ejercicio (CU-07).
+- **Flujo principal:**
+  1. El estudiante elige "Ver solución".
+  2. Si el ejercicio no está resuelto, el sistema advierte que no otorgará puntos y pide confirmación.
+  3. El estudiante confirma.
+  4. El sistema muestra la solución modelo.
+- **Flujos alternativos:**
+  - *3a. El estudiante cancela:* el ejercicio sigue igual.
+  - *2a. El ejercicio ya estaba resuelto:* la solución se muestra sin advertencia.
+- **Postcondiciones:** si el ejercicio no estaba resuelto, queda marcado como "visto con solución" y no otorga puntos.
+
+#### CU-11 — Consultar progreso y puntos
+
+- **Actor:** Estudiante · **RF:** RF-13
+- **Precondiciones:** sesión iniciada como Estudiante.
+- **Flujo principal:**
+  1. El estudiante abre "Mi progreso".
+  2. El sistema muestra sus puntos totales, su nivel, el avance por tema (ejercicios resueltos sobre el total) y los últimos intentos con los puntos ganados.
+  3. El estudiante selecciona un tema.
+  4. El sistema muestra los ejercicios pendientes y los que tuvieron intentos fallidos.
+- **Flujos alternativos:**
+  - *2a. El estudiante aún no tiene actividad:* el sistema lo invita a resolver su primer ejercicio (CU-06).
+- **Postcondiciones:** no se modifican datos.
+
+#### CU-14 — Publicar consulta en el foro
+
+- **Actor:** Estudiante · **RF:** RF-16
+- **Precondiciones:** sesión iniciada como Estudiante.
+- **Flujo principal:**
+  1. El estudiante abre el foro de un ejercicio o tema y elige "Nueva consulta".
+  2. Completa título, descripción y, opcionalmente, un fragmento de código.
   3. El sistema valida los datos.
-  4. El sistema publica la consulta y notifica a los docentes de la materia.
+  4. El sistema publica la consulta.
 - **Flujos alternativos:**
   - *3a. Campos obligatorios vacíos:* el sistema indica los faltantes y vuelve al paso 2.
   - *2a. Hay consultas similares:* el sistema sugiere hilos existentes antes de publicar; el estudiante puede continuar igualmente.
-- **Postcondiciones:** la consulta queda abierta y visible en el foro de la materia.
+- **Postcondiciones:** la consulta queda abierta y visible en el foro.
 
 ---
 
